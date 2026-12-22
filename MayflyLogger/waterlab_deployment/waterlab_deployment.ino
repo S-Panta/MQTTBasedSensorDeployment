@@ -34,9 +34,9 @@ const int8_t sdCardPwrPin = -1;
 const int8_t sdCardSSPin = 12;
 const int8_t sensorPowerPin = 22;
 
-const char *ssid = SSID;
-const char *pass = PASSWORD;
-const char *MQTT_BROKER = BROKERHOST;
+const char *ssid = WIFI_SSID;
+const char *pass = WIFI_PASS;
+const char *MQTT_BROKER = "144.39.174.90";
 
 ESP32Bee esp32(XbeeSerial, XBEE_PWR);
 ESP32Bee &modem = esp32;
@@ -177,7 +177,7 @@ void setup() {
 
   varArray.begin(variableCount, variableList);
   // keep the startup measurement value to 0 on deployment
-  dataLogger.setStartupMeasurements(0);
+  dataLogger.setStartupMeasurements(3);
   dataLogger.begin(loggerID, loggingInterval, &varArray);
   dataLogger.setFileName("waterlab_deployment.csv");
   dataLogger.createLogFile(true);
