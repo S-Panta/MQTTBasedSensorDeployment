@@ -1,5 +1,6 @@
 .env
 */*.env
+*/.venv
 *.env
 services/mosquitto/mosquitto.log
 services/hydroserver/hydroserver
